@@ -112,7 +112,6 @@ def plot_tree(segments):
         ys = [start[1], end[1]]
         zs = [start[2], end[2]]
 
-        # Transition color from dark bark brown to leafy tip green
         ax.plot(xs, ys, zs, color=colors[depth], linewidth=radius, solid_capstyle="round")
 
     # Enforce equal aspect ratio so the tree isn't stretched
@@ -144,7 +143,6 @@ def hex_gradient(start_hex: str, end_hex: str, steps: int) -> np.ndarray:
     s = np.array([int(start_hex.lstrip("#")[i:i+2], 16) for i in (0, 2, 4)])
     e = np.array([int(end_hex.lstrip("#")[i:i+2], 16) for i in (0, 2, 4)])
 
-    # Interpolate each RGB channel across `steps` (shape: steps x 3)
     rgb = np.rint(np.linspace(s, e, steps)).astype(int)
 
     # Format each row back into a hex string in a 1D array
