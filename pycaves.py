@@ -1,8 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.widgets import Slider, Button
-from mpl_toolkits.mplot3d import Axes3D
-import hashlib
 
 def get_perpendicular_vector(v):
     """Finds an arbitrary unit vector perpendicular to vector v."""
@@ -113,7 +111,7 @@ def generate_tree(
 def init_tree_plot():
     """Creates the pyplot objects"""
     #plt.ion()
-    fig = plt.figure(figsize=(20, 8))
+    fig = plt.figure(figsize=(10, 8))
     ax = fig.add_subplot(111, projection="3d")
     plt.title("3D Procedural Tree Skeleton", color="white", pad=10)
 
@@ -144,8 +142,6 @@ def ion_tree_plot(fig, ax, lines, segments):
             (line,) = ax.plot(xs, ys, zs, color=colors[depth], linewidth=radius, solid_capstyle="round")
             lines.append(line)
 
-        
-
         ax.set_axis_off()
         plt.tight_layout()
         fig.subplots_adjust(left=-0.5)
@@ -164,7 +160,7 @@ def reset_view(fig, ax, segments):
             all_points[:, 1].max() - all_points[:, 1].min(),
             all_points[:, 2].max() - all_points[:, 2].min(),
         ]).max()
-        / 4.0
+        / 2.0
     )
 
     mid_x = (all_points[:, 0].max() + all_points[:, 0].min()) * 0.5
@@ -263,8 +259,6 @@ def main():
 if __name__ == "__main__":
     main()
     pass
-
-
 
 # import cProfile
 # import pstats
